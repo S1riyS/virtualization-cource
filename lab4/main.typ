@@ -513,6 +513,14 @@ lxc file pull c3/etc/hostname ./hostname-from-c3
   image("images/45_c3_pull_file.png", width: 76%),
   caption: [Копирование /etc/hostname из контейнера c3 на хост],
 ) <fig-c3-pull>
+
+== Теория
+
+#figure(
+  image("images/46_theory.jpg", width: 76%),
+  caption: [Ответы на вопросы],
+) <fig-theory>
+
 = Заключение
 - Установлен LXD 5.21.9. Пул `My_AKK_fs` занимает 5 ГиБ, сеть — мост `lxdbr0`.
 - Контейнеры Apache и MC были запущены, Chrome оставлен остановленным, MC удалён.
