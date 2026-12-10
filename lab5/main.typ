@@ -403,6 +403,43 @@ apt install openssh-server`, `systemctl enable --now ssh
   caption: [SSH-подключение из контейнера к Debian],
 ) <fig-ssh-login>
 
+== Дополнительное задание
+*Вариант 95*: 
+доступ к nginx в контейнере по имени `ct.local` с виртуальной машины.
+
+Подготовка контейнера:
+- В контейнер установлен nginx (@fig-nginx-install). 
+- Сайт обслуживает простая конфигурация на порту 80 (@fig-nginx-config). 
+- Служба запущена; страница доступна внутри контейнера (@fig-nginx-check).
+
+#figure(
+  image("images/28_nginx_install.png", width: 100%),
+  caption: [Установка nginx в контейнер],
+) <fig-nginx-install>
+
+#figure(
+  image("images/29_nginx_config.png", width: 100%),
+  caption: [Конфигурация nginx на порту 80],
+) <fig-nginx-config>
+
+#figure(
+  image("images/30_nginx_check.png", width: 100%),
+  caption: [Запуск службы и проверка страницы внутри контейнера],
+) <fig-nginx-check>
+
+- На виртуальной машине в `/etc/hosts` добавлена запись `10.10.10.20 ct.local` (@fig-hosts-setup). 
+- Команда `curl http://ct.local` вернула страницу nginx из контейнера (@fig-curl-check).
+
+#figure(
+  image("images/31_hosts_setup.png", width: 100%),
+  caption: [Запись 10.10.10.20 ct.local в /etc/hosts виртуальной машины],
+) <fig-hosts-setup>
+
+#figure(
+  image("images/32_curl_check.png", width: 100%),
+  caption: [curl http://ct.local со страницы nginx из контейнера],
+) <fig-curl-check>
+
 = Заключение
 - Proxmox VE 9.3.1 установлен в виртуальной машине `PVE`: 4 процессора, 6144 МБ памяти, диск 64 ГБ. Вложенная виртуализация включена.
 - Адаптер 1 работает в режиме NAT и входит в `vmbr0` (`10.0.2.15/24`). Адаптер 2 подключён к `vboxnet0` с неразборчивым режимом «Разрешить всё» и входит в `vmbr1` (`10.10.10.1/24`).
@@ -413,4 +450,5 @@ apt install openssh-server`, `systemctl enable --now ssh
 - Создан LXC-контейнер `ct-test` (CT ID 200) на шаблоне Alpine: адрес `10.10.10.20/24`, шлюз и DNS работают.
 - Debian и контейнер взаимодействуют напрямую через мост `vmbr1` в обе стороны.
 - К Debian выполнено SSH-подключение из LXC-контейнера.
+- В контейнере установлен nginx, виртуальная машина обращается к нему по имени `ct.local` через запись в `/etc/hosts`.
 
